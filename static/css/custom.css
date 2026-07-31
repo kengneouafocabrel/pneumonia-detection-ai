@@ -1,0 +1,47 @@
+/* custom.css */
+
+/* Style for the DataTable */
+.dataTables_wrapper .dataTables_filter {
+  float: right;
+  text-align: right;
+}
+
+.dataTables_wrapper .dataTables_length {
+  float: left;
+}
+
+.dataTables_wrapper .dataTables_info {
+  float: left;
+  padding-top: 0.85em;
+}
+
+.dataTables_wrapper .dataTables_paginate {
+  float: right;
+  text-align: right;
+  padding-top: 0.25em;
+}
+
+/* Add padding to table cells */
+.dataTables_wrapper .table td,
+.dataTables_wrapper .table th {
+  padding: 12px;
+  vertical-align: middle;
+}
+
+/* Styling for the DataTable header */
+.dataTables_wrapper .table thead th {
+  background-color: #209eec;
+  border-bottom: 2px solid #dee2e6;
+}
+
+/* Add hover effect */
+.dataTables_wrapper .table tbody tr:hover {
+  background-color: #f1f1f1;
+}
+
+/* Add a border to the table */
+.dataTables_wrapper .table {
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  overflow: hidden;
+}

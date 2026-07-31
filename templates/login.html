@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <meta name="author" content="Dashboard">
+
+    <title>CONNEXION</title>
+    <!-- Bootstrap core CSS -->
+    <link href="../static/assets/css/bootstrap.css" rel="stylesheet">
+    <!--external css-->
+    <link href="../static/assets/font-awesome/css/font-awesome.css" rel="stylesheet" />
+
+    <!-- Custom styles for this template -->
+    <link href="../static/assets/css/style.css" rel="stylesheet">
+    <link href="../static/assets/css/style-responsive.css" rel="stylesheet">
+
+  </head>
+  <style>
+    .login-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url("../static/img/image.jpg");
+      background-size: cover;
+      background-repeat: no-repeat;
+      filter: brightness(0.3);
+    }
+    .container{
+      position:relative;
+    }
+
+  </style>
+  
+
+  <body>
+
+      <!-- **********************************************************************************************************************************************************
+      MAIN CONTENT
+      *********************************************************************************************************************************************************** -->
+
+          <div id="login-page">
+            <div class="login-image" ></div>
+            <div class="container">
+              <form  class="form-login" id="loginForm" action="" method="POST">
+                  <h2 class="form-login-heading" {%if error %} style='background-color: #d41e1e;' {% endif %}>se connecter maintenant</h2>
+                  {%if error %}
+                    <p style="color: red; padding-top:20px; text-align: center;">{{ error }}</p>
+                    {% endif %}
+                    <div class="login-wrap">
+                      <input type=""  id='username' name= 'username'  class="form-control" placeholder="nom d'utilisateur" autofocus fdprocessedid="username" >
+                      <br>
+                      <input type=""  name="email" id="email"  class="form-control" placeholder="email" autofocus fdprocessedid="email">
+                      <br>
+                      <input type="password" id='password' name="password"  class="form-control" placeholder="mot de passe" autofocus>
+                      <br>
+                      <select id='account' name="account" class="form-control">
+                                              <option value="">Connectez vous en tant que </option>
+                                              <option value="TOP MANAGER">TOP MANAGER</option>
+                                              <option value="RADIOLOGIST">RADIOLOGUE</option>                              
+                      </select>
+                      </br>
+                      </br>
+                      <button class="btn btn-theme btn-block " {%if error %}
+                      style='background-color: #d41e1e;'
+                      {% endif %} href="index.html" name='admin_login' id='admin_login'  type="submit"><i class="fa fa-lock"></i> se connecter</button>
+                    </div>
+              </form>
+<script>
+  const loginForm = document.getElementById('loginForm');
+loginForm.addEventListener('submit', function(event){
+  const emailInput= document.getElementById('email');
+  const usernameInput= document.getElementById('username');
+  const passwordInput= document.getElementById('password');
+  const accountInput= document.getElementById('account');
+
+  if (emailInput.value.trim()=== '' || usernameInput.value.trim()==='' || passwordInput.value.trim()==='' || accountInput.value.trim()===''){
+    event.preventDefault();
+    alert('Veuillez renseigner toutes les informations nécessaires')
+  }
+}) 
+</script>
+            </div>
+          </div>
+
+          <!-- js placed at the end of the document so the pages load faster -->
+          <script src="../static/assets/js/jquery.js"></script>
+          <script src="../static/assets/js/bootstrap.min.js"></script>
+
+          <!--BACKSTRETCH-->
+          <!-- You can use an image of whatever size. This script will stretch to fit in any screen size.-->
+          <script type="text/javascript" src="../static/assets/js/jquery.backstretch.min.js"></script>
+          
+
+
+  </body>
+</html>

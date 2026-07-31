@@ -1,0 +1,63 @@
+{% extends 'base.html' %} {% block title %}Patients{% endblock %} {% block
+content %}
+<!-- List Of Patients Start -->
+<div class="container-fluid pt-4 px-4">
+  <div class="bg-light text-center rounded p-4">
+    <div class="d-flex align-items-center justify-content-between mb-4">
+      <h6 class="mb-0">List des Patients</h6>
+    </div>
+    <div class="table-responsive">
+      <table
+        id="patientsTable"
+        class="display table text-start align-middle table-bordered table-hover mb-0"
+      >
+        <thead>
+          <tr class="text-dark">
+            <th scope="col">Nom Complet</th>
+            <th scope="col">Date de naissance</th>
+            <th scope="col">Genre</th>
+            <th scope="col">Téléphone</th>
+            <th scope="col">Email</th>
+            <th scope="col">Adresse</th>
+            <th scope="col">Résultat</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for patient in patients_data %}
+          <tr>
+            <td>{{ patient[1] }}</td>
+            <td>{{ patient[2] }}</td>
+            <td>{{ patient[3] }}</td>
+            <td>{{ patient[4] }}</td>
+            <td>{{ patient[5] }}</td>
+            <td>{{ patient[6] }}</td>
+            <td>{{ patient[7] }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<!-- List Of Patients End -->
+
+{% endblock %} {% block scripts %}
+<script>
+  $(document).ready(function () {
+    $("#patientsTable").DataTable({
+      paging: true,
+      searching: true,
+      ordering: true,
+      pageLength: 5,
+      lengthMenu: [5, 10, 25, 50],
+      columnDefs: [
+        {
+          targets: [0], // Hide the checkbox column from ordering
+          orderable: false,
+        },
+      ],
+      order: [],
+    });
+  });
+</script>
+{% endblock %}

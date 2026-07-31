@@ -1,0 +1,131 @@
+{% extends 'base.html' %} {% block title %}Dashboard{% endblock %} {% block
+content %}
+<!-- Sale & Revenue Start -->
+<div class="container-fluid pt-4 px-4">
+  <div class="row g-4">
+    <div class="col-sm-6 col-xl-3">
+      <div
+        class="bg-light rounded d-flex align-items-center justify-content-between p-4"
+      >
+        <i class="fa fa-chart-line fa-3x text-primary"></i>
+        <div class="ms-3">
+          <p class="mb-2">Total Patients</p>
+          <h6 class="mb-0">{{ total_patients }}</h6>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+      <div
+        class="bg-light rounded d-flex align-items-center justify-content-between p-4"
+      >
+        <i class="fa fa-chart-bar fa-3x text-primary"></i>
+        <div class="ms-3">
+          <p class="mb-2"> cas de Pneumonie</p>
+          <h6 class="mb-0">{{ total_pneumonia }}</h6>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+      <div
+        class="bg-light rounded d-flex align-items-center justify-content-between p-4"
+      >
+        <i class="fa fa-chart-area fa-3x text-primary"></i>
+        <div class="ms-3">
+          <p class="mb-2"> cas Normal</p>
+          <h6 class="mb-0">{{ total_normal }}</h6>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+      <div
+        class="bg-light rounded d-flex align-items-center justify-content-between p-4"
+      >
+        <i class="fa fa-chart-pie fa-3x text-primary"></i>
+        <div class="ms-3">
+          <p class="mb-2">Total Utilisateur</p>
+          <h6 class="mb-0">{{ total_users }}</h6>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Sale & Revenue End -->
+
+<!-- Sales Chart Start -->
+<div class="container-fluid pt-4 px-4">
+  <div class="row g-4">
+    <div class="col-sm-12 col-xl-12">
+      <div class="bg-light text-center rounded p-4">
+        <div class="d-flex align-items-center justify-content-between mb-4">
+          <h6 class="mb-0">Pneumonie &   Normal</h6>
+          <a href="">Afficher tout</a>
+        </div>
+        <canvas id="pneumonia-normal"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Sales Chart End -->
+
+<!-- List Of Patients Start -->
+<div class="container-fluid pt-4 px-4">
+  <div class="bg-light text-center rounded p-4">
+    <div class="d-flex align-items-center justify-content-between mb-4">
+      <h6 class="mb-0">List des Patients</h6>
+      <a href="{{ url_for('all_patients') }}">Afficher tout</a>
+    </div>
+    <div class="table-responsive">
+      <table
+        id="patientsTable"
+        class="display table text-start align-middle table-bordered table-hover mb-0"
+      >
+        <thead>
+          <tr class="text-dark">
+            <th scope="col">
+              <input class="form-check-input" type="checkbox" />
+            </th>
+            <th scope="col">Nom Complet</th>
+            <th scope="col">Date de naissance</th>
+            <th scope="col">Genre</th>
+            <th scope="col">Téléphone</th>
+            <th scope="col">Email</th>
+            <th scope="col">Adresse</th>
+            <th scope="col">Résultat</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for patient in patients_data %}
+          <tr>
+            <td><input class="form-check-input" type="checkbox" /></td>
+            <td>{{ patient[1] }}</td>
+            <!-- Full Name -->
+            <td>{{ patient[2] }}</td>
+            <!-- Date of Birth -->
+            <td>{{ patient[3] }}</td>
+            <!-- Gender -->
+            <td>{{ patient[4] }}</td>
+            <!-- Phone -->
+            <td>{{ patient[5] }}</td>
+            <!-- Email -->
+            <td>{{ patient[6] }}</td>
+            <!-- Address -->
+            <td>{{ patient[7] }}</td>
+            <!-- Result -->
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<script>
+  var pneumoniaData = {{ pneumonia_counts | tojson }};
+  var normalData = {{ normal_counts | tojson }};
+  var dates = {{ dates | tojson }};
+</script>
+<!-- List Of Patients End -->
+
+<!-- Footer Start -->
+
+<!-- Footer End -->
+{% endblock %}

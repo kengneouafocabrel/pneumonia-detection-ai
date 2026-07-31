@@ -1,0 +1,60 @@
+<!-- Sidebar Start -->
+<div class="sidebar pe-4 pb-3">
+  <nav class="navbar bg-light navbar-light">
+    <a href="index.html" class="navbar-brand mx-4 mb-3">
+      <h3 class="text-primary"><i class="fa fa-hashtag me-2"></i>Pneumonie</h3>
+    </a>
+    <div class="d-flex align-items-center ms-4 mb-4">
+      <div class="position-relative">
+        <img
+          class="rounded-circle"
+          src="../static/img/LOGIN.png"
+          alt=""
+          style="width: 40px; height: 40px"
+        />
+        <div
+          class="bg-success rounded-circle border border-2 border-white position-absolute end-0 bottom-0 p-1"
+        ></div>
+      </div>
+      <div class="ms-3">
+        <h6 class="mb-0">{{ username }}</h6>
+        <span>Top Manager</span>
+      </div>
+    </div>
+    <div class="navbar-nav w-100">
+      <a
+        href="{{ url_for('admin_index') }}"
+        class="nav-item nav-link {% if current_path == '/admin/index' %}active{% endif %}"
+        ><i class="fa fa-tachometer-alt me-2"></i>Tableau de bord</a
+      >
+      <div class="nav-item dropdown">
+        <a
+          href="#"
+          class="nav-link dropdown-toggle {% if current_path.startswith('/admin/allusers') or current_path.startswith('/admin/adduser') %}active{% endif %}"
+          data-bs-toggle="dropdown"
+          ><i class="fa fa-laptop me-2"></i>Utilisateurs</a
+        >
+        <div class="dropdown-menu bg-transparent border-0">
+          <a
+            href="{{ url_for('all_users') }}"
+            class="dropdown-item {% if current_path == '/admin/allusers' %}active{% endif %}"
+            >Tous les utilisateurs</a
+          >
+          <a
+            href="{{ url_for('add_user') }}"
+            class="dropdown-item {% if current_path == '/admin/adduser' %}active{% endif %}"
+            >Ajouter de nouveaux utilisateurs</a
+          >
+          <a href="#" class="dropdown-item">Action</a>
+        </div>
+      </div>
+     
+      <a
+        href="{{ url_for('all_patients') }}"
+        class="nav-item nav-link {% if current_path == '/admin/allpatients' %}active{% endif %}"
+        ><i class="fa fa-table me-2"></i>Patients</a
+      >
+    </div>
+  </nav>
+</div>
+<!-- Sidebar End -->

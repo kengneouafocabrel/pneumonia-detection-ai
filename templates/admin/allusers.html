@@ -1,0 +1,89 @@
+{% extends 'base.html' %} {% block title %}All Users{% endblock %} {% block
+content %}
+<!-- Table Start -->
+<div class="container-fluid pt-4 px-4">
+  <div class="row g-4">
+    <div class="col-12">
+      <div class="bg-light rounded h-100 p-4">
+        <h6 class="mb-4">Liste de tous les utilisateurs</h6>
+        <div class="table-responsive">
+          <table class="table" id="usersTable">
+            <thead>
+              <tr>                
+                <th scope="col">Nom d'utilisateur</th>
+                <th scope="col">email</th>
+                <th scope="col">Mot de passe</th>
+                <th scope="col">Compte</th>
+                <th scope="col">action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for user in users_data %}
+              <tr>
+                        <!--id-->
+                <td>{{ user[1] }}</td>
+                    <!--username-->
+                <td>{{ user[2] }}</td>
+                    <!--email-->
+                <td>{{ user[3] }}</td>
+                    <!--password-->
+                <td>{{ user[4] }}</td>
+                    <!--account-->
+               
+                    <!--action-->
+                <td><button 
+                  type="button" 
+                  class="btn btn-danger btn-sm"
+                  style="color: white; padding: 10px 15px; border-radius: 5px; cursor: pointer; border:none; " 
+                  onclick="deleteUsers({{ user[0] }})">Supprimer</button></td>
+              </tr>
+              </tr>
+              {% endfor %}
+              
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Table End -->
+{% endblock %}{% block scripts %}
+<script>
+  $(document).ready(function () {
+    $("#usersTable").DataTable({
+      paging: true,
+      searching: true,
+      ordering: true,
+      pageLength: 5,
+      lengthMenu: [5, 10, 25, 50],
+      columnDefs: [
+        {
+          targets: [0], // Hide the checkbox column from ordering
+          orderable: false,
+        },
+      ],
+      order: [],
+    });
+  });
+
+function deleteUsers(userId){
+  if (confirm("Êtes-vous sûr de vouloir supprimer ce patient?")){
+    $.ajax({
+      url:"/delete_users",
+      method: "POST",
+      data: {user_id: userId}, 
+      success: function(response) {
+       //reload the page or update the table after deleting
+       location.relaod();
+      },
+      error: function (xhr, statur, error) {
+        console.error("Erreur lors de la suppression du patient:", error);
+        alert("Erreur lors de la suppression du patient, Veuillez réessayer plus tard.");
+      },
+    });
+  }
+}
+</script>
+{% endblock %}
+

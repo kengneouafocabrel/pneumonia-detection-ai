@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sytéme De Detection De La Pneumonie</title>
+    <link rel="stylesheet" href="../static/styles.css" />
+    <!-- DataTables CSS -->
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.css"
+    />
+    <!-- Add Bootstrap CSS -->
+    <link
+      rel="stylesheet"
+      href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-custom">
+      <a class="navbar-brand" href="#">Sytéme de Detection de la Pneumonie</a>
+      <div class="collapse navbar-collapse">
+        <ul class="navbar-nav ml-auto">
+          {% if username %}
+          <a
+          class="nav-link"
+          href="{{ url_for('patients')  }}"
+          onclick="checkAdminAccess(event)"
+        >
+          Patients
+        </a>
+      </li>
+          <li class="nav-item dropdown">
+            <a
+              class="nav-link"
+              href="#"
+              id="profileDropdown"
+              data-toggle="dropdown"
+              aria-haspopup="true"
+              aria-expanded="true"
+            >
+              <img
+                src="../static/img/LOGIN.png"
+                class="profile-icon"
+                alt="Profile Icon"
+              />
+            </a>
+            <div
+              class="dropdown-menu dropdown-menu-right"
+              aria-labelledby="profileDropdown"
+            >
+              <a class="dropdown-item" href="#"> Profile </a>
+              <a class="dropdown-item" href="{{ url_for('logout') }}">
+                Déconnexion
+              </a>
+            </div>
+          </li>
+          <li class="nav-item">
+          {% endif %}
+        </ul>
+      </div>
+    </nav>
+    <div class="contain">
+      <div class="background-image"></div>
+      <div class="content">
+        <h1>IA de Detection de la Pneumonie</h1>
+        <p>
+          Notre IA de Détection de Pneumonie utilise des algorithmes avancés pour 
+          analyser les radiographies pulmonaires et diagnostiquer avec précision la pneumonie, 
+          aidant ainsi les professionnels de santé à prendre des décisions plus rapides et mieux informées.
+        </p>
+        <!-- Patient Information Form -->
+        <form id="patientForm">
+          <div class="form-group">
+            <label for="fullName">Nom Complet:</label>
+            <input type="text" id="fullName" name="fullName" required />
+          </div>
+
+          <div class="form-group">
+            <label for="dob">Date de Naissance:</label>
+            <input type="date" id="dob" name="dob" required />
+          </div>
+
+          <div class="form-group">
+            <label for="gender">Genre:</label>
+            <select id="gender" name="gender" required>
+              <option value="male">M</option>
+              <option value="female">F</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Téléphone:</label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
+              placeholder="Format: 123-456-7890"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Adresse Email:</label>
+            <input type="email" id="email" name="email" required />
+          </div>
+
+          <div class="form-group">
+            <label for="address">Addresse Residentielle:</label>
+            <textarea id="address" name="address" rows="1" required></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="right-panel">
+        <!-- Image Upload Section -->
+        <label for="fileInput" class="label_img">Sélectionnez une image radiographique:</label>
+        <input
+          type="file"
+          id="fileInput"
+          accept="image/*"
+          style="display: none"
+        />
+        <div id="imagePreview" class="image-preview"></div>
+        <br /><br />
+        <!-- Buttons -->
+        <div class="buttons">
+          <button id="uploadButton">Télécharger l'image</button>
+          <button onclick="displayResults()">Afficher les résultats</button>
+        </div>
+      </div>
+    </div>
+    <!-- Result Display Section -->
+    <div id="results"></div>
+    <!-- Modal Section -->
+    <div id="myModal" class="modal">
+      <div class="modal-content1">
+        <span class="close">&times;</span>
+        <!-- Progress Indicator -->
+        <div id="progressIndicator" style="display: none">
+          <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+        </div>
+        <!-- Audio Elements and Diagnosis Result -->
+        <div id="audioContainer">
+          <audio id="pneumoniaAudio" controls>
+            <source src="../static/pneumonia.mp3" type="audio/mpeg" />
+            Your browser does not support the audio element.
+          </audio>
+          <audio id="noPneumoniaAudio" controls>
+            <source src="../static/no_pneumonia.mp3" type="audio/mpeg" />
+            Your browser does not support the audio element.
+          </audio>
+        </div>
+        <h2>Résultat du diagnostic</h2>
+        <p id="diagnosisResult" style="text-align: center; font-weight:bold;"></p>
+        <!-- Treatments for Pneumonia Table -->
+        <div id="treatmentTable" style="display: none">
+          <h2>Traitement pour la peumonie</h2>
+          <table>
+            <tr>
+              <th>Traitement</th>
+              <th>Description</th>
+              <th>Temps pour le vaccin</th>
+            </tr>
+            <tr>
+              <td>Antibiotique</td>
+              <td>Medicaments pour traitement.</td>
+              <td>7-10 Jours</td>
+            </tr>
+            <tr>
+              <td>Therapie d'oxygene </td>
+              <td>
+                Fournit de l'oxygène supplémentaire aux patients ayant de faibles niveaux d'oxygène.
+              </td>
+              <td>Varies</td>
+            </tr>
+            <tr>
+              <td>Corticostéroïdes</td>
+              <td>Réduit l'inflammation dans les poumons.</td>
+              <td>Durée variable</td>
+            </tr>
+            <tr>
+              <td>Perfusions intraveineuses </td>
+              <td>Permet de maintenir l'hydratation et l'équilibre électrolytique.</td>
+              <td>Durée variable</td>
+            </tr>
+            <tr>
+              <td>Therapie Respiratoires</td>
+              <td>Aide les patients à respirer plus facilement.</td>
+              <td>Durée variable</td>
+            </tr>
+            <!-- Add more treatment rows here if needed -->
+          </table>
+        </div>
+        <!-- Prevention Methods List -->
+        <div id="preventionMethods" style="display: none">
+          <h2>Mesure Preventive pour la Pneumonie</h2>
+          <ul id="preventionList">
+            <li>Lavez-vous régulièrement les mains avec du savon et de l'eau.</li>
+            <li>
+                Tenez à jour vos vaccinations, 
+                notamment les vaccins contre la grippe et la pneumonie.
+            </li>
+            <li>Évitez de fumer et l'exposition à la fumée secondaire.</li>
+            <li>
+                Pratiquez une bonne hygiène respiratoire, 
+                comme vous couvrir la bouche et le nez lorsque vous toussez ou éternuez.
+            </li>
+            <li>
+              Maintenez votre système immunitaire en bonne santé grâce à une alimentation équilibrée, 
+              une activité physique régulière et un sommeil suffisant.
+
+
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+   
+
+    <!-- Include jQuery -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+    <!-- Include DataTables JS -->
+    <script
+      type="text/javascript"
+      charset="utf8"
+      src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.js"
+    ></script>
+    <script src="../static/script.js"></script>
+  </body>
+</html>
